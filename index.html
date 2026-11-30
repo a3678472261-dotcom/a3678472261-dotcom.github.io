@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zihao Guo (郭梓浩)</title>
+<meta name="description" content="Zihao Guo (郭梓浩) — Master’s student at Beihang University working on information retrieval, large language models, and graph learning.">
+<meta name="author" content="Zihao Guo">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4E9B'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EZG%3C/text%3E%3C/svg%3E">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zihao Guo (郭梓浩)">
+<meta property="og:description" content="Master’s student at Beihang University — generative search and recommendation, large language models, and graph learning.">
+
+<!-- Fonts bundled locally for offline previews -->
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+
+<!-- Pre-paint theme init: avoids a flash of the wrong theme -->
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+
+<style>
+:root{
+  --bg:#FFFFFF;        --bg-elev:#F7F8FA;   --surface:#FFFFFF;
+  --text:#2B2F36;      --text-muted:#6B7280;--text-strong:#14171C;
+  --link:#1F4E9B;      --link-hover:#16386F;
+  --accent:#B42318;    --news-hl:#C2410C;   --star:#D9A300;   --ok:#2E7D57;
+  --border:#ECEEF1;    --border-strong:#DDE1E6;
+  --pill-bg:#EEF2F8;   --news-date-bg:#EAF1FB;
+  --shadow-card:0 4px 14px rgba(20,23,28,.08);
+  --shadow-hover:0 10px 26px rgba(20,23,28,.14);
+  --radius:10px;
+  --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;
+  --font-head:'Source Serif 4',Georgia,'Songti SC',serif;
+  --font-mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+}
+:root[data-theme=dark]{
+  --bg:#0F1115;        --bg-elev:#171A21;   --surface:#141821;
+  --text:#D4D7DD;      --text-muted:#9AA1AC;--text-strong:#F3F4F6;
+  --link:#6FA8FF;      --link-hover:#A9CBFF;
+  --accent:#FF6B5E;    --news-hl:#FDBA74;   --star:#E6B800;   --ok:#4ECB8D;
+  --border:#262B34;    --border-strong:#333A45;
+  --pill-bg:#1F242D;   --news-date-bg:#12233D;
+  --shadow-card:0 4px 14px rgba(0,0,0,.35);
+  --shadow-hover:0 10px 26px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--font-body); font-size:16px; line-height:1.65;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+a{color:var(--link); text-decoration:none; transition:color .15s}
+a:hover{color:var(--link-hover)}
+h1,h2,h3{font-family:var(--font-head); color:var(--text-strong); line-height:1.2}
+.icon{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em}
+
+/* ---------- top navigation ---------- */
+.topnav{position:sticky; top:0; z-index:40;
+  background:color-mix(in srgb,var(--bg) 85%, transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+          backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--border);}
+.topnav-inner{max-width:1140px; margin:0 auto; padding:0 24px; height:60px;
+  display:flex; align-items:center; gap:14px;}
+.topnav-brand{flex:none; display:flex; align-items:baseline; gap:6px;
+  font-family:var(--font-head); font-weight:700; font-size:1.08rem;
+  color:var(--text-strong); white-space:nowrap;}
+.topnav-brand:hover{color:var(--link);}
+.topnav-brand .cn{font-family:var(--font-body); font-size:.82rem; font-weight:600; color:var(--text-muted);}
+.topnav-links{flex:1 1 auto; min-width:0; display:flex; align-items:center;
+  justify-content:flex-end; gap:1px; overflow-x:auto; scrollbar-width:none;}
+.topnav-links::-webkit-scrollbar{display:none;}
+.topnav-links a{padding:7px 10px; border-radius:7px; white-space:nowrap;
+  color:var(--text-muted); font-size:.89rem; font-weight:600;}
+.topnav-links a:hover{color:var(--link); background:var(--bg-elev);}
+
+/* ---------- layout ---------- */
+.layout{display:grid; grid-template-columns:296px 1fr; gap:54px;
+  max-width:1140px; margin:0 auto; padding:40px 28px 84px;}
+.sidebar{position:sticky; top:84px; align-self:start;}
+.content{min-width:0;}
+
+/* ---------- sidebar ---------- */
+.avatar{width:190px; max-width:100%; height:auto; border:4px solid var(--surface);
+  box-shadow:var(--shadow-card); display:block; margin:0 auto 22px;}
+.name{font-size:1.9rem; font-weight:700; margin:0; text-align:center; letter-spacing:-.3px;}
+.name .cn{font-family:var(--font-body); font-size:1.05rem; font-weight:600;
+  color:var(--text-muted); margin-left:8px;}
+.tagline{text-align:center; color:var(--text-muted); font-size:.94rem;
+  margin:8px 0 0; line-height:1.5;}
+.tagline b{color:var(--text-strong); font-weight:600;}
+.profile-info{list-style:none; margin:20px 0 0; padding:16px 2px 0; text-align:left;
+  border-top:1px solid var(--border); display:flex; flex-direction:column; gap:3px;}
+.profile-info li{display:flex; font-size:.92rem; line-height:1.5;}
+.profile-info .profile-item{display:flex; align-items:center; gap:11px; width:100%;
+  padding:5px 8px; margin:-3px -8px; border-radius:8px; color:var(--text); font-weight:500;}
+.profile-info .profile-item:is(:hover,:focus-visible){color:var(--link); background:var(--bg-elev);}
+.profile-info .icon{flex:none; color:var(--link); width:1.06em; height:1.06em; stroke-width:2;}
+.visitor-stats{margin:18px 0 0; padding:14px 2px 0; border-top:1px solid var(--border);}
+.visitor-stats dt{display:flex; align-items:center; gap:7px; color:var(--text-muted);
+  font-size:.78rem; line-height:1.5;}
+.visitor-stats .icon{flex:none; color:var(--link);}
+.visitor-stats dd{margin:3px 0 0; min-height:1.5em; color:var(--text-strong);
+  font-family:var(--font-mono); font-size:1.05rem; font-weight:600;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;}
+
+/* ---------- sections ---------- */
+.section{margin-bottom:46px; scroll-margin-top:76px;}
+.section-title{font-size:1.5rem; font-weight:700; margin:0 0 18px;
+  padding-bottom:8px; border-bottom:2px solid var(--border); display:flex; align-items:center; gap:11px;}
+.emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; font-weight:400;}
+.section-title .emoji{flex:0 0 1.15em; text-align:center; font-size:.85em; line-height:1;}
+.lead{margin-top:0}
+.intro-list{margin:12px 0 0; padding-left:0; list-style:none;}
+.intro-list li{position:relative; padding-left:22px; margin-bottom:7px; line-height:1.55;}
+.intro-list li::before{content:""; position:absolute; left:2px; top:.62em;
+  width:7px; height:7px; border-radius:2px; background:var(--link); transform:rotate(45deg);}
+.collaboration-call{margin:18px 0 0; padding:12px 15px; line-height:1.6;
+  border-left:3px solid var(--accent); border-radius:0 8px 8px 0;
+  background:color-mix(in srgb,var(--accent) 6%, transparent);}
+.collaboration-call strong,.collaboration-call a{color:var(--accent); font-weight:700;}
+
+/* ---------- news ---------- */
+.news-group-label{margin:0 0 9px; color:var(--text-muted); font-size:.76rem;
+  font-weight:700; letter-spacing:.08em; text-transform:uppercase;}
+.news-scroll{max-height:288px; overflow-y:auto; padding:16px 20px;
+  border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-elev);
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);
+          mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);
+  scrollbar-width:thin; scrollbar-color:var(--border-strong) transparent;}
+.news-scroll::-webkit-scrollbar{width:7px;}
+.news-scroll::-webkit-scrollbar-thumb{background:var(--border-strong); border-radius:4px;}
+.news-scroll::-webkit-scrollbar-thumb:hover{background:var(--link);}
+.news-list{list-style:none; margin:0; padding:0;}
+.news-list li{margin-bottom:12px; line-height:1.6; font-size:.95rem; display:flex; gap:10px;}
+.news-list li:last-child{margin-bottom:0;}
+.news-kind{flex:0 0 1.25rem; text-align:center; font-size:.9rem;}
+.news-list li > :last-child{min-width:0; overflow-wrap:anywhere;}
+.news-date{flex:none; padding:2px 9px; border-radius:5px; height:fit-content;
+  background:var(--news-date-bg); color:var(--link); font-family:var(--font-mono);
+  font-size:.78rem; font-weight:700; font-feature-settings:"tnum"; white-space:nowrap;}
+.news-hl{color:var(--news-hl); font-weight:700;}
+
+/* ---------- publications ---------- */
+.pub-legend{font-size:.85rem; color:var(--text-muted); margin:-6px 0 16px;}
+.publication{display:flex; gap:24px; align-items:flex-start;
+  padding:22px 0; border-bottom:1px solid var(--border);}
+.publication:first-of-type{padding-top:2px;}
+.publication:last-child{border-bottom:none;}
+.pub-content{flex:1; min-width:0;}
+.pub-title{display:block; font-family:var(--font-head); font-size:1.08rem;
+  font-weight:700; line-height:1.4; color:var(--text-strong); margin-bottom:6px;}
+a.pub-title:hover{color:var(--link);}
+.pub-venue{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; margin:2px 0 6px;}
+.venue{font-weight:700; color:var(--text-strong); font-size:.98rem;}
+.venue.top{color:var(--accent);}
+.venue.preprint{color:var(--text-muted); font-style:italic; font-weight:600;}
+.badge-award{color:var(--accent); font-weight:800; font-size:.9rem;}
+.badge-award::before{content:"· ";}
+.tier{font-size:.72rem; font-weight:700; letter-spacing:.3px; text-transform:uppercase;
+  color:var(--text-muted); background:var(--pill-bg); border:1px solid var(--border);
+  padding:1px 7px; border-radius:5px;}
+.status{font-size:.8rem; font-weight:600; color:var(--text-muted); font-style:italic;}
+.pub-authors{font-size:.94rem; line-height:1.55; color:var(--text); margin:4px 0;}
+.me{color:var(--text-strong); font-weight:700; border-bottom:2px solid var(--accent);}
+.pub-links{display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-top:10px;}
+.pub-links a{display:inline-flex; align-items:center; gap:6px; font-size:.8rem;
+  font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:var(--link);}
+.pub-links a:hover{color:var(--link-hover);}
+.pub-links .icon{width:.95em; height:.95em;}
+.pub-stat{display:inline-flex; align-items:center; gap:5px; padding:2px 10px;
+  border-radius:50px; background:var(--pill-bg); font-size:.76rem; font-weight:700; color:var(--text-muted);}
+.pub-stat .icon{color:var(--star); fill:var(--star); stroke:var(--star); width:.9em; height:.9em;}
+
+/* ---------- experience / education ---------- */
+.entry{display:flex; gap:18px; padding:18px 0; border-bottom:1px solid var(--border);}
+.entry:last-child{border-bottom:none;}
+.entry-logo{flex:0 0 54px; height:54px; border-radius:12px; background:#fff;
+  border:1px solid var(--border); display:flex; align-items:center; justify-content:center; padding:9px;
+  box-shadow:var(--shadow-card);}
+.entry-logo img{max-width:100%; max-height:100%; object-fit:contain;}
+.entry-body{flex:1; min-width:0;}
+.entry-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;}
+.entry-role{font-weight:700; color:var(--text-strong); font-size:1.02rem;}
+.entry-org{color:var(--link); font-weight:600;}
+.entry-date{color:var(--text-muted); font-size:.86rem; font-family:var(--font-mono);
+  font-feature-settings:"tnum"; white-space:nowrap;}
+.entry-sub{color:var(--text-muted); font-size:.9rem; margin:1px 0 8px;}
+.entry-desc{font-size:.94rem; line-height:1.62; margin:0; color:var(--text);}
+
+/* ---------- honors ---------- */
+.honor-list{list-style:none; margin:0; padding:0; display:grid; gap:9px;}
+.honor-list li{display:grid; grid-template-columns:7.5rem minmax(0,1fr); gap:12px;
+  align-items:baseline; line-height:1.5; font-size:.93rem;}
+
+/* ---------- theme toggle ---------- */
+.theme-toggle{flex:none; width:38px; height:38px; border-radius:9px;
+  border:1px solid var(--border); background:var(--surface);
+  color:var(--text-muted); cursor:pointer; display:flex; align-items:center; justify-content:center;
+  font-size:18px; transition:color .15s, background .15s;}
+.theme-toggle:hover{color:var(--link); background:var(--bg-elev);}
+:root[data-theme=dark] .theme-toggle .i-sun{display:block;}
+:root[data-theme=dark] .theme-toggle .i-moon{display:none;}
+:root[data-theme=light] .theme-toggle .i-sun{display:none;}
+:root[data-theme=light] .theme-toggle .i-moon{display:block;}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--border); margin-top:20px; padding-top:20px;
+  color:var(--text-muted); font-size:.84rem; text-align:center;}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr; gap:30px; padding:28px 20px 60px;}
+  .sidebar{position:static;}
+  .topnav-inner{padding:0 16px; gap:10px; height:54px;}
+  .avatar{width:150px;}
+  .news-scroll{padding-inline:14px;}
+  .news-list li{gap:7px;}
+  .publication{flex-direction:column; gap:14px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important; scroll-behavior:auto !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- inline icon set (Feather-style, no CDN dependency) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+<symbol id="i-scholar" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 10v6"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="15" y2="17"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-work" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.11"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+</defs></svg>
+
+<!-- ============ TOP NAV ============ -->
+<nav class="topnav" aria-label="Section navigation">
+  <div class="topnav-inner">
+    <a class="topnav-brand" href="#about">Zihao Guo<span class="cn">郭梓浩</span></a>
+    <div class="topnav-links">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#honors">Honors</a>
+    </div>
+    <button class="theme-toggle" onclick="(function(){var d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}})()" aria-label="Toggle dark mode">
+      <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="layout">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <img class="avatar" src="assets/avatar.jpg" width="1706" height="1280" alt="Portrait of Zihao Guo">
+    <h1 class="name">Zihao Guo<span class="cn">郭梓浩</span></h1>
+    <ul class="profile-info">
+      <li><span class="profile-item"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg> Beihang University</span></li>
+      <li><span class="profile-item"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Beijing, China</span></li>
+      <li><a class="profile-item" href="mailto:guozh423@163.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> guozh423 [AT] 163 [DOT] com</a></li>
+      <li><span class="profile-item"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</span></li>
+      <li><span class="profile-item"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg> Google Scholar</span></li>
+    </ul>
+    <dl class="visitor-stats" id="visitor-stats" data-page=""
+        aria-label="Homepage traffic" aria-live="polite"
+        title="Visitor statistics are disabled for local previews.">
+      <div>
+        <dt><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg> Visitors</dt>
+        <dd id="page-view-count">--</dd>
+      </div>
+    </dl>
+  </aside>
+
+  <!-- ============ CONTENT ============ -->
+  <main class="content">
+
+    <section class="section" id="about">
+      <h2 class="section-title"><span class="emoji" aria-hidden="true">👋</span> About Me</h2>
+      <p class="lead">I am a master’s student at the School of Computer Science, Beihang University. I received my bachelor’s degree from the School of Software at Yanshan University. My research interests are focused on <b>information retrieval, large language models, and agentic system</b>. I have interned at ByteDance, Kuaishou, and Baidu, <b>working on generative search and recommendation</b>.</p>
+      <p class="collaboration-call"><strong>I’m currently seeking job opportunities.</strong> Please feel free to <a href="mailto:guozh423@163.com">reach out by email</a>.</p>
+    </section>
+
+    <section class="section" id="news">
+      <h2 class="section-title"><span class="emoji" aria-hidden="true">🗞️</span> News</h2>
+      <p class="news-group-label">Recent Updates</p>
+      <div class="news-scroll" tabindex="0" aria-label="Recent news, scrollable">
+        <ul class="news-list">
+          <li><span class="news-date">2026/08</span><span class="emoji news-kind" aria-hidden="true">📄</span><span>One paper was accepted to <span class="news-hl">CIKM 2026</span>.</span></li>
+          <li><span class="news-date">2026/07</span><span class="emoji news-kind" aria-hidden="true">💼</span><span>Joined <span class="news-hl">Douyin Search at ByteDance</span> as an intern to work on a large search model and agentic search.</span></li>
+          <li><span class="news-date">2026/05</span><span class="emoji news-kind" aria-hidden="true">📄</span><span>One paper was accepted to <span class="news-hl">KDD 2026</span>.</span></li>
+          <li><span class="news-date">2026/03</span><span class="emoji news-kind" aria-hidden="true">💼</span><span>Joined <span class="news-hl">TikTok RecCore at ByteDance</span> as an intern to work on generative recommendation.</span></li>
+          <li><span class="news-date">2025/11</span><span class="emoji news-kind" aria-hidden="true">🏆</span><span>Reached the <b>Top 20</b> in the Tencent Ads Algorithm Competition finals.</span></li>
+          <li><span class="news-date">2025/10</span><span class="emoji news-kind" aria-hidden="true">💼</span><span>Joined <span class="news-hl">Kuaishou</span> as an intern to work on generative recommendation.</span></li>
+          <li><span class="news-date">2025/09</span><span class="emoji news-kind" aria-hidden="true">📄</span><span>One paper was accepted to <span class="news-hl">NeurIPS 2025</span>.</span></li>
+          <li><span class="news-date">2025/03</span><span class="emoji news-kind" aria-hidden="true">💼</span><span>Joined <span class="news-hl">Baidu Search</span> as an intern to work on LLMs and search ranking.</span></li>
+          <li><span class="news-date">2024/12</span><span class="emoji news-kind" aria-hidden="true">🏆</span><span>Placed <b>second</b> in the Text-to-SQL competition at CCF BDCI.</span></li>
+          <li><span class="news-date">2024/12</span><span class="emoji news-kind" aria-hidden="true">📄</span><span>One paper was accepted to <span class="news-hl">AAAI 2025</span>.</span></li>
+          <li><span class="news-date">2024/09</span><span class="emoji news-kind" aria-hidden="true">🎓</span><span>Began my <span class="news-hl">master’s studies at Beihang University</span>.</span></li>
+          <li><span class="news-date">2024/06</span><span class="emoji news-kind" aria-hidden="true">🎓</span><span>Graduated from Yanshan University, ranked <b>1st out of 230</b>.</span></li>
+          <li><span class="news-date">2024/03</span><span class="emoji news-kind" aria-hidden="true">💼</span><span>Joined <span class="news-hl">4Paradigm</span> as an intern to work on GNN-based 3D modeling and Text-to-SQL.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="publications">
+      <h2 class="section-title"><span class="emoji" aria-hidden="true">📚</span> Selected Publications</h2>
+
+      <article class="publication">
+        <div class="pub-content">
+          <a class="pub-title" href="https://arxiv.org/abs/2601.18664" target="_blank" rel="noopener noreferrer">S<sup>2</sup>GR: Stepwise Semantic-Guided Reasoning in Latent Space for Generative Recommendation</a>
+          <div class="pub-venue"><span class="venue top">KDD 2026</span></div>
+          <div class="pub-authors"><span class="me">Zihao Guo</span>, Jian Wang, Ruxin Zhou, Youhua Liu, Jiawei Guo, Jun Zhao, Xiaoxiao Xu, Yongqi Liu, Kaiqiao Zhan.</div>
+        </div>
+      </article>
+
+      <article class="publication">
+        <div class="pub-content">
+          <a class="pub-title" href="https://arxiv.org/abs/2602.05408" target="_blank" rel="noopener noreferrer">Rich-Media Re-Ranker: A User Satisfaction-Driven LLM Re-ranking Framework for Rich-Media Search</a>
+          <div class="pub-venue"><span class="venue top">CIKM 2026</span></div>
+          <div class="pub-authors"><span class="me">Zihao Guo</span>, Ligang Zhou, Zeyang Tang, Feicheng Li, Ying Nie, Zhiming Peng, Qingyun Sun, Jianxin Li.</div>
+        </div>
+      </article>
+
+      <article class="publication">
+        <div class="pub-content">
+          <a class="pub-title" href="https://arxiv.org/abs/2511.00097" target="_blank" rel="noopener noreferrer">GraphKeeper: Graph Domain-Incremental Learning via Knowledge Disentanglement and Preservation</a>
+          <div class="pub-venue"><span class="venue top">NeurIPS 2025</span></div>
+          <div class="pub-authors"><span class="me">Zihao Guo</span>, Qingyun Sun, Ziwei Zhang, Haonan Yuan, Huiping Zhuang, Xingcheng Fu, Jianxin Li.</div>
+        </div>
+      </article>
+
+      <article class="publication">
+        <div class="pub-content">
+          <a class="pub-title" href="https://arxiv.org/abs/2412.11085" target="_blank" rel="noopener noreferrer">GraphMoRE: Mitigating Topological Heterogeneity via Mixture of Riemannian Experts</a>
+          <div class="pub-venue"><span class="venue top">AAAI 2025</span></div>
+          <div class="pub-authors"><span class="me">Zihao Guo</span>, Qingyun Sun, Haonan Yuan, Xingcheng Fu, Min Zhou, Yisen Gao, Jianxin Li.</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="experience">
+      <h2 class="section-title"><span class="emoji" aria-hidden="true">💼</span> Experience</h2>
+
+      <div class="entry">
+        <div class="entry-logo"><img src="assets/logos/bytedance.png" alt="ByteDance"></div>
+        <div class="entry-body">
+          <div class="entry-head">
+            <div><span class="entry-role">Intern</span> · <span class="entry-org">Douyin Search, ByteDance</span></div>
+            <span class="entry-date">2026.07 – Present</span>
+          </div>
+          <div class="entry-sub">Large Search Model and Agentic Search</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-logo"><img src="assets/logos/bytedance.png" alt="TikTok / ByteDance"></div>
+        <div class="entry-body">
+          <div class="entry-head">
+            <div><span class="entry-role">Intern</span> · <span class="entry-org">TikTok RecCore, ByteDance</span></div>
+            <span class="entry-date">2026.03 – 2026.07</span>
+          </div>
+          <div class="entry-sub">Generative Recommendation</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-logo"><img src="assets/logos/kuaishou.png" alt=""></div>
+        <div class="entry-body">
+          <div class="entry-head">
+            <div><span class="entry-role">Intern</span> · <span class="entry-org">Kuaishou</span></div>
+            <span class="entry-date">2025.10 – 2026.03</span>
+          </div>
+          <div class="entry-sub">Generative Recommendation</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-logo"><img src="assets/logos/baidu.png" alt=""></div>
+        <div class="entry-body">
+          <div class="entry-head">
+            <div><span class="entry-role">Intern</span> · <span class="entry-org">Baidu Search</span></div>
+            <span class="entry-date">2025.03 – 2025.10</span>
+          </div>
+          <div class="entry-sub">LLM and Search ranking</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-logo"><img src="assets/logos/4paradigm.png" alt=""></div>
+        <div class="entry-body">
+          <div class="entry-head">
+            <div><span class="entry-role">Intern</span> · <span class="entry-org">4Paradigm</span></div>
+            <span class="entry-date">2024.03 – 2024.06</span>
+          </div>
+          <div class="entry-sub">GNN-based 3D Modeling and Text-to-SQL</div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="section" id="education">
+      <h2 class="section-title"><span class="emoji" aria-hidden="true">🎓</span> Education</h2>
+      <div class="entry">
+        <div class="entry-logo"><img src="assets/logos/beihang.png" alt=""></div>
+        <div class="entry-body">
+          <div class="entry-head">
+            <div><span class="entry-role">Master’s Studies</span> · <span class="entry-org">Beihang University</span></div>
+            <span class="entry-date">2024.09 – 2027.06</span>
+          </div>
+          <div class="entry-sub">School of Computer Science · Expected graduation in June 2027</div>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="entry-logo"><img src="assets/logos/yanshan.png" alt=""></div>
+        <div class="entry-body">
+          <div class="entry-head">
+            <div><span class="entry-role">Bachelor’s Degree</span> · <span class="entry-org">Yanshan University</span></div>
+            <span class="entry-date">2020.09 – 2024.06</span>
+          </div>
+          <div class="entry-sub">School of Software</div>
+          <p class="entry-desc"><b>Rank 1 / 230</b></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="honors">
+      <h2 class="section-title"><span class="emoji" aria-hidden="true">🏅</span> Honors &amp; Awards</h2>
+      <ol class="honor-list" role="list">
+        <li><span class="entry-date">2025</span><span>Graduate National Scholarship</span></li>
+        <li><span class="entry-date">2024–2026</span><span>Second-class Academic Scholarship (two consecutive semesters)</span></li>
+        <li><time class="entry-date" datetime="2025-11">2025</time><span>Tencent Ads Algorithm Competition · Top 20 in finals</span></li>
+        <li><time class="entry-date" datetime="2024-12">2024</time><span>CCF BDCI · Runner-up in Text-to-SQL</span></li>
+        <li><span class="entry-date">2023</span><span>Undergraduate National Scholarship</span></li>
+        <li><span class="entry-date">2022</span><span>Xinhuo Scholarship (One of 10 recipients university-wide)</span></li>
+        <li><span class="entry-date">2023</span><span>Siyuan Scholarship</span></li>
+        <li><span class="entry-date">2020–2024</span><span>First-class AcademicScholarship (six consecutive semesters)</span></li>
+        <li><time class="entry-date" datetime="2023-12">2023</time><span>IEEE ICDM Cup · Excellent Award</span></li>
+        <li><time class="entry-date" datetime="2023-01">2023</time><span>Hebei Provincial Collegiate Programming Competition · Gold Medal</span></li>
+        <li><time class="entry-date" datetime="2022-08">2022</time><span>RAICOM Robot Developer Programming Competition · First Prize</span></li>
+        <li><time class="entry-date" datetime="2022-08">2022</time><span>Chinese Collegiate Computing Competition · Second Prize</span></li>
+        <li><time class="entry-date" datetime="2022-06">2022</time><span>Lanqiao Cup Programming Competition · National Prize</span></li>
+      </ol>
+    </section>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> Zihao Guo · Built as a single static page.<br>
+      Last updated November 2026. Thanks for visiting.</p>
+      <p>Template adapted from <a href="https://tiezmind.github.io/lipengyu/" target="_blank" rel="noopener noreferrer">Pengyu Li’s personal homepage</a>. Many thanks!</p>
+    </footer>
+  </main>
+</div>
+
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script id="visitor-counter-script">
+(function(){
+  var stats=document.getElementById('visitor-stats');
+  if(!stats.dataset.page)return;
+  var page=new URL(stats.dataset.page);
+  var paths=[page.pathname,page.pathname+'index.html',page.pathname.slice(0,-1)];
+  // Keep one page key across URL aliases; never count local previews or other projects.
+  if(window.location.origin!==page.origin||paths.indexOf(window.location.pathname)===-1){
+    stats.title='Visitor statistics are available on the published homepage.';
+    return;
+  }
+
+  // Busuanzi API endpoint follows the official https://busuanzi.9420.ltd/js client.
+  var controller=new AbortController();
+  var timeout=setTimeout(function(){controller.abort();},8000);
+  stats.setAttribute('aria-busy','true');
+  fetch('https://bsz.iirose.cn/api',{
+    method:'POST',
+    headers:{'x-bsz-referer':page.href},
+    credentials:'omit',
+    referrerPolicy:'no-referrer',
+    signal:controller.signal
+  }).then(function(response){
+    if(!response.ok)throw new Error('Visitor statistics request failed');
+    return response.json().then(function(result){
+      var data=result&&result.data;
+      if(!result||result.success!==true||!data||
+          !Number.isSafeInteger(data.page_pv)||data.page_pv<0){
+        throw new Error('Invalid visitor statistics');
+      }
+      var format=new Intl.NumberFormat('en-US');
+      document.getElementById('page-view-count').textContent=format.format(data.page_pv);
+      stats.title='Total page views, including repeat visits, provided by Busuanzi.';
+    });
+  }).catch(function(){
+    stats.title='Visitor statistics are temporarily unavailable.';
+  }).finally(function(){
+    clearTimeout(timeout);
+    stats.setAttribute('aria-busy','false');
+  });
+})();
+</script>
+</body>
+</html>
